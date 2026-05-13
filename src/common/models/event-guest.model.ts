@@ -1,4 +1,4 @@
-import {Column, DataType, Model, PrimaryKey, Table, BelongsTo} from 'sequelize-typescript';
+import {Column, DataType, Model, PrimaryKey, Table, BelongsTo, ForeignKey} from 'sequelize-typescript';
 import {Guest} from './guest.model';
 import {Event} from './event.model';
 import {RSVPStatus} from '../db/enums';
@@ -20,6 +20,7 @@ export class EventGuest extends Model {
   })
   declare id: string;
 
+  @ForeignKey(() => Guest)
   @Column({
     type: DataType.UUID,
     allowNull: false,
@@ -27,6 +28,7 @@ export class EventGuest extends Model {
   })
   declare guestId: string;
 
+  @ForeignKey(() => Event)
   @Column({
     type: DataType.UUID,
     allowNull: false,

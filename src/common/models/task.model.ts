@@ -1,4 +1,4 @@
-import {Column, DataType, Model, PrimaryKey, Table, BelongsTo} from 'sequelize-typescript';
+import {Column, DataType, Model, PrimaryKey, Table, BelongsTo, ForeignKey} from 'sequelize-typescript';
 import {Event} from './event.model';
 import {Vendor} from './vendor.model';
 import {User} from './user.model';
@@ -21,6 +21,7 @@ export class Task extends Model {
   })
   declare id: string;
 
+  @ForeignKey(() => Event)
   @Column({
     type: DataType.UUID,
     allowNull: false,
@@ -57,6 +58,7 @@ export class Task extends Model {
   })
   declare status: TaskStatus;
 
+  @ForeignKey(() => Vendor)
   @Column({
     type: DataType.UUID,
     allowNull: true,
@@ -64,6 +66,7 @@ export class Task extends Model {
   })
   declare assignedVendorId: string | null;
 
+  @ForeignKey(() => User)
   @Column({
     type: DataType.UUID,
     allowNull: true,

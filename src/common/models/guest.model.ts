@@ -1,4 +1,4 @@
-import {Column, DataType, Model, PrimaryKey, Table, BelongsTo, HasMany} from 'sequelize-typescript';
+import {Column, DataType, Model, PrimaryKey, Table, BelongsTo, HasMany, ForeignKey} from 'sequelize-typescript';
 import {Wedding} from './wedding.model';
 import {EventGuest} from './event-guest.model';
 
@@ -19,6 +19,7 @@ export class Guest extends Model {
   })
   declare id: string;
 
+  @ForeignKey(() => Wedding)
   @Column({
     type: DataType.UUID,
     allowNull: false,

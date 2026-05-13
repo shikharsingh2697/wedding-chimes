@@ -1,4 +1,4 @@
-import {Column, DataType, Model, PrimaryKey, Table, BelongsTo} from 'sequelize-typescript';
+import {Column, DataType, Model, PrimaryKey, Table, BelongsTo, ForeignKey} from 'sequelize-typescript';
 import {Wedding} from './wedding.model';
 import {Event} from './event.model';
 import {Vendor} from './vendor.model';
@@ -21,6 +21,7 @@ export class Expense extends Model {
   })
   declare id: string;
 
+  @ForeignKey(() => Wedding)
   @Column({
     type: DataType.UUID,
     allowNull: false,
@@ -65,6 +66,7 @@ export class Expense extends Model {
   })
   declare category: ExpenseCategory;
 
+  @ForeignKey(() => Event)
   @Column({
     type: DataType.UUID,
     allowNull: true,
@@ -72,6 +74,7 @@ export class Expense extends Model {
   })
   declare eventId: string | null;
 
+  @ForeignKey(() => Vendor)
   @Column({
     type: DataType.UUID,
     allowNull: true,

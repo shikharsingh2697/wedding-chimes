@@ -1,4 +1,4 @@
-import {Column, DataType, Model, PrimaryKey, Table, BelongsTo} from 'sequelize-typescript';
+import {Column, DataType, Model, PrimaryKey, Table, BelongsTo, ForeignKey} from 'sequelize-typescript';
 import {User} from './user.model';
 import {Wedding} from './wedding.model';
 import {UserRole} from '../db/enums';
@@ -20,6 +20,7 @@ export class WeddingUser extends Model {
   })
   declare id: string;
 
+  @ForeignKey(() => User)
   @Column({
     type: DataType.UUID,
     allowNull: false,
@@ -27,6 +28,7 @@ export class WeddingUser extends Model {
   })
   declare userId: string;
 
+  @ForeignKey(() => Wedding)
   @Column({
     type: DataType.UUID,
     allowNull: false,
